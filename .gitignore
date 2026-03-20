@@ -1,0 +1,42 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+*.egg
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Training artifacts (large files)
+checkpoints/
+logs/
+mlruns/
+wandb/
+
+# Encrypted files on server (decrypted for commit)
+# result/ files are encrypted on server, decrypted before commit
+
+# Cache
+.pytest_cache/
+.ruff_cache/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Upload directory (source docs stay encrypted)
+upload/
+
+# GPG encrypted files (decrypted versions are committed instead)
+*.gpg

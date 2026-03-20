@@ -1,0 +1,46 @@
+## PyTorch FSDP2 Configuration
+model:
+  name: "meta-llama/Llama-3.1-8B"
+  dtype: "bfloat16"
+
+fsdp:
+  sharding_strategy: "FULL_SHARD"
+  mixed_precision:
+    param_dtype: "bfloat16"
+    reduce_dtype: "float32"
+    buffer_dtype: "bfloat16"
+  activation_checkpointing: true
+  forward_prefetch: true
+  backward_prefetch: "BACKWARD_PRE"
+
+training:
+  learning_rate: 2.0e-5
+  weight_decay: 0.01
+  warmup_steps: 100
+  max_epochs: 1
+  global_batch_size: 32
+  per_device_batch_size: 4
+  gradient_accumulation_steps: 4
+  max_seq_length: 2048
+  gradient_clipping: 1.0
+
+dataset:
+  name: "Open-Orca/OpenOrca"
+  subset: null
+  max_samples: 50000
+
+profiling:
+  enabled: true
+  wait_steps: 2
+  warmup_steps: 2
+  active_steps: 6
+  tensorboard_dir: "./logs/fsdp"
+
+logging:
+  wandb_project: "disttrain"
+  wandb_group: "fsdp2"
+  log_interval: 10
+
+checkpointing:
+  save_dir: "./checkpoints/fsdp"
+  save_interval_steps: 500

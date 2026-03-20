@@ -1,0 +1,44 @@
+## JAX/Flax Training Configuration
+model:
+  name: "meta-llama/Llama-3.1-8B"
+  dtype: "bfloat16"
+
+sharding:
+  mesh_axes: ["data"]
+  param_partition: ["data", null]
+  data_partition: ["data"]
+
+training:
+  learning_rate: 2.0e-5
+  weight_decay: 0.01
+  warmup_steps: 100
+  max_epochs: 1
+  global_batch_size: 32
+  per_device_batch_size: 4
+  gradient_accumulation_steps: 4
+  max_seq_length: 2048
+  gradient_clipping: 1.0
+
+dataset:
+  name: "Open-Orca/OpenOrca"
+  subset: null
+  max_samples: 50000
+
+optimizer:
+  type: "adamw"
+  clip_norm: 1.0
+  schedule: "warmup_cosine_decay"
+
+profiling:
+  enabled: true
+  profile_steps: [10, 11, 12, 13, 14]
+  log_dir: "./logs/jax"
+
+logging:
+  wandb_project: "disttrain"
+  wandb_group: "jax"
+  log_interval: 10
+
+checkpointing:
+  save_dir: "./checkpoints/jax"
+  save_interval_steps: 500
