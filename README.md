@@ -7,6 +7,8 @@
 ![License: MIT](https://img.shields.io/badge/License-MIT-green)
 ![Tests](https://img.shields.io/badge/Tests-25%20passing-brightgreen)
 
+<img width="1408" height="768" alt="image v4" src="https://github.com/user-attachments/assets/0ab74ccb-5aac-494d-a7ee-a183de5f9876" />
+
 An apples-to-apples benchmark comparing three leading distributed training frameworks -- **PyTorch FSDP2**, **DeepSpeed ZeRO-3**, and **JAX/Flax** -- fine-tuning **Llama 3.1 8B** on multi-GPU nodes with identical hyperparameters, data pipelines, and profiling instrumentation.
 
 ---
